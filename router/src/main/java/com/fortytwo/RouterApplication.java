@@ -3,13 +3,13 @@ import java.io.BufferedReader;
 import java.io.IOException;
 
 
-import com.fortytwo.server.Server;
+import com.fortytwo.server.Router;
 
 public class RouterApplication {
     public static void main(String[] args) throws IOException {
         System.out.println("Hello Router");
-
-        Server server=new Server();
-        server.start(5002, 5001);
+        
+        Router server=new Router();
+        server.start(5000, 5001);
     }
 }
