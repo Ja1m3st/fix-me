@@ -134,4 +134,6 @@ public class Broker {
 		// Lo formateamos para que SIEMPRE tenga 3 dígitos (rellenando con ceros a la izquierda)
 		return String.format("%03d", checksum);
 	}
+
+    
 }

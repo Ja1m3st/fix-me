@@ -11,7 +11,6 @@
   <modules>
     <module>router</module>
     <module>broker</module>
-    <module>market</module>
   </modules>
 
   <name>fixme</name>

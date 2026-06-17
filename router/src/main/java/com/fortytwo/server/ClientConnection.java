@@ -23,11 +23,11 @@ public class ClientConnection {
             String remoteAddress = channel.getRemoteAddress().toString();
             
             if ("BROKER".equalsIgnoreCase(type)) {
-                System.out.println(ANSI_GREEN + "+ NUEVO BROKER CONECTADO (" + remoteAddress + 
+                System.out.println(ANSI_GREEN + "[+] New Broker connected (" + remoteAddress + 
                                    "). Se le ha asignado el ID: " + this.id + ANSI_RESET);
             }
             else if ("MARKET".equalsIgnoreCase(type)) {
-                System.out.println(ANSI_BLUE + "[+] NUEVO MARKET CONECTADO (" + remoteAddress + 
+                System.out.println(ANSI_BLUE + "[+]  New Market connected (" + remoteAddress + 
                                    "). Se le ha asignado el ID: " + this.id + ANSI_RESET);
             }
         } catch (Exception e) {
