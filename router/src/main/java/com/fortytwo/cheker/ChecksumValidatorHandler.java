@@ -1,66 +1,43 @@
 package com.fortytwo.cheker;
 
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
-
-import com.fortytwo.server.ClientConnection;
+import com.fortytwo.models.ClientConnection;
+import com.fortytwo.models.FixMessage;
 
 public class ChecksumValidatorHandler extends MessageHandler {
     
     @Override
-    public void handle(String message, Map<String, ClientConnection> routingTable) {
+    public void handle(FixMessage msg, Map<String, ClientConnection> routingTable) throws IOException {
+        boolean isValid = false;
+        String actualChecksum = msg.getTag("10");
 
-        String[] values = message.split("\u0001");
-        
-        if (values.length == 0) {
-            System.out.println("\u001B[31m[-] Mensaje vacío.\u001B[0m");
-            return;
-        }
+        if (actualChecksum != null) {
+            String raw = msg.getRawMessage();
+            int checksumIndex = raw.indexOf("10=");
 
-        String checksumField = values[values.length - 1];
-        String expectedResult = null;
-
-        boolean isValid = false; 
-        // 1. Extraer el checksum que viene al final del string 'message' (el tag 10=...)
-        if (checksumField.startsWith("10=")) {
-            String[] num = checksumField.split("=");
-            
-            // 2. Calcular el checksum real del resto del mensaje (usando módulo 256)
-            if (num.length == 2) {
-                int checksumIndex = message.indexOf("10=");
-                String messageBody = message.substring(0, checksumIndex);
-
-                expectedResult = calculateChecksum(messageBody); 
-                String actualChecksum = num[1];
-
-                // 3. Compararlos
+            if (checksumIndex != -1) {
+                String messageBody = raw.substring(0, checksumIndex);
+                String expectedResult = calculateChecksum(messageBody);
                 if (expectedResult.equals(actualChecksum)) {
                     isValid = true;
                 }
             }
-        }   
+        }
 
         if (isValid) {
-            System.out.println("\u001B[92m[i] Checksum OK (Tag 10): " + expectedResult + "\u001B[0m");
-            passToNext(message, routingTable);
+            System.out.println("\u001B[92m       |--> [OK] Checksum validated (Tag 10): " + actualChecksum + "\u001B[0m");
+            passToNext(msg, routingTable);
         } else {
-            System.out.println("\u001B[31m[!] Checksum INCORRECT (Tag 10) \u001B[0m");
+            System.out.println("\u001B[31m       |--> [FAIL] Invalid Checksum (Tag 10).\u001B[0m");
         }
     }
 
     private String calculateChecksum(String message) {
-		int sum = 0;
-		
-		// Sumamos el valor ASCII de cada carácter del mensaje
-		byte[] bytes = message.getBytes(StandardCharsets.US_ASCII);
-		for (byte b : bytes) {
-			sum += b;
-		}
-		
-		// Calculamos el módulo 256
-		int checksum = sum % 256;
-		
-		// Lo formateamos para que SIEMPRE tenga 3 dígitos (rellenando con ceros a la izquierda)
-		return String.format("%03d", checksum);
-	}
+        int sum = 0;
+        byte[] bytes = message.getBytes(StandardCharsets.US_ASCII);
+        for (byte b : bytes) { sum += b; }
+        return String.format("%03d", sum % 256);
+    }
 }

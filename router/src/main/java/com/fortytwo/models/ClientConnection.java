@@ -1,4 +1,4 @@
-package com.fortytwo.server;
+package com.fortytwo.models;
 
 import java.nio.channels.SocketChannel;
 
@@ -6,11 +6,6 @@ public class ClientConnection {
     private final String id;
     private final SocketChannel channel;
     private final String type;
-
-
-    private static final String ANSI_RESET = "\u001B[0m";
-    private static final String ANSI_GREEN = "\u001B[32m";
-    private static final String ANSI_BLUE = "\u001B[34m";
 
     public ClientConnection(String id, SocketChannel channel, String type) {
         this.id = id;
@@ -23,19 +18,16 @@ public class ClientConnection {
             String remoteAddress = channel.getRemoteAddress().toString();
             
             if ("BROKER".equalsIgnoreCase(type)) {
-                System.out.println(ANSI_GREEN + "[+] New Broker connected (" + remoteAddress + 
-                                   "). Se le ha asignado el ID: " + this.id + ANSI_RESET);
+                System.out.println("\u001B[32m[CONN] [Router] New Broker connected (" + remoteAddress + "). Assigned ID: " + this.id + "\u001B[0m");
             }
             else if ("MARKET".equalsIgnoreCase(type)) {
-                System.out.println(ANSI_BLUE + "[+]  New Market connected (" + remoteAddress + 
-                                   "). Se le ha asignado el ID: " + this.id + ANSI_RESET);
+                System.out.println("\u001B[34m[CONN] [Router] New Market connected (" + remoteAddress + "). Assigned ID: " + this.id + "\u001B[0m");
             }
         } catch (Exception e) {
-            System.err.println("Error al obtener la dirección del cliente: " + e.getMessage());
+            System.err.println("\u001B[31m[ERROR] [Router] Failed to retrieve client address: " + e.getMessage() + "\u001B[0m");
         }
     }
 
-    // Getters para acceder a los datos después
     public String getId() { return id; }
     public SocketChannel getChannel() { return channel; }
     public String getType() { return type; }

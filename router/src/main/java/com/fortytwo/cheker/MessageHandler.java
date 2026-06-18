@@ -1,8 +1,10 @@
 package com.fortytwo.cheker;
 
+import java.io.IOException;
 import java.util.Map;
 
-import com.fortytwo.server.ClientConnection;
+import com.fortytwo.models.ClientConnection;
+import com.fortytwo.models.FixMessage;
 
 public abstract class MessageHandler {
 
@@ -12,11 +14,11 @@ public abstract class MessageHandler {
         this.next = next;
     }
 
-    public abstract void handle(String message, Map<String, ClientConnection> routingTable);
+    public abstract void handle(FixMessage msg, Map<String, ClientConnection> routingTable) throws IOException;
 
-    protected void passToNext(String message, Map<String, ClientConnection> routingTable) {
+    protected void passToNext(FixMessage msg, Map<String, ClientConnection> routingTable) throws IOException {
         if (this.next != null) {
-            this.next.handle(message, routingTable);
+            this.next.handle(msg, routingTable);
         }
     }
 }

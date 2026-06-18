@@ -1,40 +1,21 @@
 package com.fortytwo.cheker;
 
+import java.io.IOException;
 import java.util.Map;
-
-import com.fortytwo.server.ClientConnection;
+import com.fortytwo.models.ClientConnection;
+import com.fortytwo.models.FixMessage;
 
 public class DestinationIdentifierHandler extends MessageHandler{
     
     @Override
-    public void handle(String message, Map<String, ClientConnection> routingTable) {
-        String[] values = message.split("\u0001");
+    public void handle(FixMessage msg, Map<String, ClientConnection> routingTable) throws IOException {
+        String targetMarket = msg.getTag("56");
         
-        if (values.length == 0) {
-            System.out.println("\u001B[31m[-] Mensaje vacío.\u001B[0m");
-            return;
-        }
-
-        String targetMarket = null;
-        
-        for (String field : values) {
-            if (field.startsWith("56=")) {
-                String[] par = field.split("=");
-                if (par.length == 2) {
-                    targetMarket = par[1];
-                }
-                break;
-            }
-        }
-
-        // ! CHEKEAR EL MARKET CUANDO TENGA LOS MERCADOS REGISTRADOS
-
-        if (targetMarket != null) {
-            System.out.println("\u001B[92m[i] Market OK (Tag 56): " + targetMarket + "\u001B[0m");
+        if (targetMarket != null && routingTable.containsKey(targetMarket)) {
+            System.out.println("\u001B[92m       |--> [OK] Target resolved (Tag 56): " + targetMarket + "\u001B[0m");
+            passToNext(msg, routingTable);
         } else {
-            System.out.println("\u001B[33m[!] Market INCORRECT (Tag 56) \u001B[0m");
+            System.out.println("\u001B[31m       |--> [FAIL] Target unknown or disconnected (Tag 56): " + targetMarket + "\u001B[0m");
         }
-        
     }
-
 }
