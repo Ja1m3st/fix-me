@@ -7,21 +7,21 @@ public class BrokerApplication {
     public static void main(String[] args) {
         Broker myBroker = new Broker();
 
-        myBroker.connectToRouter("localhost", 5000);
+        myBroker.connectToRouter("localhost", 5002);
 
         try { Thread.sleep(1000); } catch (InterruptedException e) { }
 
         Scanner scanner = new Scanner(System.in);
-        System.out.println("\n\u001B[33m--- TERMINAL DEL BROKER ---\u001B[0m");
-        System.out.println("Formato de orden: \u001B[36mbuy/sell [Símbolo] [Cantidad] [ID_Mercado] [Precio]\u001B[0m");
-        System.out.println("Ejemplo: \u001B[36mbuy AAPL 100 906049 200\u001B[0m");
-        System.out.println("Escribe 'exit' para salir.\n");
+        System.out.println("\n\u001B[33m--- BROKER TERMINAL ---\u001B[0m");
+        System.out.println("Order format: \u001B[36mbuy/sell [Symbol] [Quantity] [Market_ID] [Price]\u001B[0m");
+        System.out.println("Example: \u001B[36mbuy AAPL 100 906049 200\u001B[0m");
+        System.out.println("Type 'exit' to quit.\n");
 
         while (true) {
             String input = scanner.nextLine().trim();
 
             if (input.equalsIgnoreCase("exit")) {
-                System.out.println("\u001B[33m[INFO] Cerrando terminal del Broker...\u001B[0m");
+                System.out.println("\u001B[33m[INFO] Closing Broker terminal...\u001B[0m");
                 break;
             }
 
@@ -38,10 +38,10 @@ public class BrokerApplication {
                     myBroker.sendMessage("D", action, instrument, quantity, marketId, price);
 
                 } catch (NumberFormatException e) {
-                    System.err.println("\u001B[31m[ERROR] La cantidad y el precio deben ser números enteros.\u001B[0m");
+                    System.err.println("\u001B[31m[ERROR] Quantity and price must be integers.\u001B[0m");
                 }
             } else {
-                System.err.println("\u001B[31m[ERROR] Formato incorrecto. Faltan o sobran datos.\u001B[0m");
+                System.err.println("\u001B[31m[ERROR] Incorrect format. Missing or extra data.\u001B[0m");
             }
         }
         

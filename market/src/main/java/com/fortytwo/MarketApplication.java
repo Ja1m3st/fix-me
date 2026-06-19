@@ -9,7 +9,7 @@ public class MarketApplication {
         myMarket.connectToRouter("localhost", 5001);
         
         try {
-            System.out.println("Esperando a recibir el ID...");
+            System.out.println("Waiting to receive the ID...");
             Thread.sleep(1000); 
         } catch (InterruptedException e) {
             e.printStackTrace();

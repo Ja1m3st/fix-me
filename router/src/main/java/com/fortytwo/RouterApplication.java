@@ -9,6 +9,6 @@ public class RouterApplication {
         System.out.println("Hello Router");
         
         Router server=new Router();
-        server.start(5000, 5001);
+        server.start(5002, 5001);
     }
 }
