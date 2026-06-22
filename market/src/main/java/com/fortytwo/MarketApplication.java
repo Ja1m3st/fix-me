@@ -1,6 +1,5 @@
 package com.fortytwo;
 
-import com.fortytwo.database.DatabaseManager;
 import com.fortytwo.server.Market;
 
 public class MarketApplication {
