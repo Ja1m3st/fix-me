@@ -111,4 +111,28 @@ public class Broker {
         for (byte b : bytes) { sum += b; }
         return String.format("%03d", sum % 256);
     }
+
+
+    public String getBrokerId() {
+        return brokerId;
+    }
+
+    public void sendRawMessage(String rawMessageWithPipes) {
+        if (brokerId == null) {
+            System.out.println("\u001B[33m[WARN] [Broker] Cannot send message yet.\u001B[0m");
+            return;
+        }
+        try {
+            String fixMessage = rawMessageWithPipes.replace('|', '\u0001') + "\n";
+            ByteBuffer buffer = ByteBuffer.wrap(fixMessage.getBytes(StandardCharsets.UTF_8));
+            
+            while (buffer.hasRemaining()) {
+                clientChannel.write(buffer);
+            }
+            System.out.println("\u001B[31m[SEND-RAW] [Broker] " + rawMessageWithPipes + "\u001B[0m");
+            
+        } catch (IOException e) {
+            System.err.println("\u001B[31m[ERROR] [Broker] Failed to send raw message: " + e.getMessage() + "\u001B[0m");
+        }
+    }
 }
