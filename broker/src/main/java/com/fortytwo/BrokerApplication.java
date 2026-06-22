@@ -7,7 +7,7 @@ public class BrokerApplication {
     public static void main(String[] args) {
         Broker myBroker = new Broker();
 
-        myBroker.connectToRouter("localhost", 5002);
+        myBroker.connectToRouter("localhost", 5000);
 
         try { Thread.sleep(1000); } catch (InterruptedException e) { }
 

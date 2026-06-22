@@ -1,10 +1,12 @@
 package com.fortytwo;
 
+import com.fortytwo.database.DatabaseManager;
 import com.fortytwo.server.Market;
 
 public class MarketApplication {
     public static void main(String[] args) {
         Market myMarket = new Market();
+
 
         myMarket.connectToRouter("localhost", 5001);
         

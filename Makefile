@@ -5,20 +5,20 @@ BROKER_CLASS = com.fortytwo.BrokerApplication
 all: compile
 
 compile:
-	mvn compile
+	mvn install -DskipTests
 
 run-router:
-	@java -cp router/target/classes:core/target/classes $(ROUTER_CLASS)
+	mvn exec:java -pl router -Dexec.mainClass="$(ROUTER_CLASS)"
 
 run-broker:
-	@java -cp broker/target/classes:core/target/classes $(BROKER_CLASS)
+	mvn exec:java -pl broker -Dexec.mainClass="$(BROKER_CLASS)"
 
 run-market:
-	@java -cp market/target/classes:core/target/classes $(MARKET_CLASS)
+	mvn exec:java -pl market -Dexec.mainClass="$(MARKET_CLASS)"
 
 clean:
 	mvn clean
 
 re: clean all
 
-.PHONY: all compile run clean re
+.PHONY: all compile run-router run-broker run-market clean re
