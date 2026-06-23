@@ -1,24 +1,24 @@
-ROUTER_CLASS = com.fortytwo.RouterApplication
-MARKET_CLASS = com.fortytwo.MarketApplication
-BROKER_CLASS = com.fortytwo.BrokerApplication
+ROUTER_JAR = router/target/router-1.0-SNAPSHOT-jar-with-dependencies.jar
+MARKET_JAR = market/target/market-1.0-SNAPSHOT-jar-with-dependencies.jar
+BROKER_JAR = broker/target/broker-1.0-SNAPSHOT-jar-with-dependencies.jar
 
-all: compile
+all: package
 
-compile:
-	mvn install -DskipTests
+package:
+	mvn clean package -DskipTests
 
 run-router:
-	mvn exec:java -pl router -Dexec.mainClass="$(ROUTER_CLASS)"
+	java -jar $(ROUTER_JAR)
 
 run-broker:
-	mvn exec:java -pl broker -Dexec.mainClass="$(BROKER_CLASS)"
+	java -jar $(BROKER_JAR)
 
 run-market:
-	mvn exec:java -pl market -Dexec.mainClass="$(MARKET_CLASS)"
+	java -jar $(MARKET_JAR)
 
 clean:
 	mvn clean
 
 re: clean all
 
-.PHONY: all compile run-router run-broker run-market clean re
+.PHONY: all package run-router run-broker run-market clean re
